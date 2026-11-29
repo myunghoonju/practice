@@ -47,7 +47,9 @@ Design and algorithm reasoning are solid; the gap is **translating a confirmed d
 - What worked (2026-11-19): pasteable pseudocode comments, one per line, plus naming the single new API (`poll()`) → 4-c correct on the first try. Prefer this over Socratic questions for loop bodies.
 - For "why does this block exist" in simulations (e.g. 121686 time jump), a table trace didn't land but an ASCII timeline + "without it → infinite loop" did (2026-11-19). Show the idle gap visually.
 - A close-and-rewrite after ~35 minutes of reviews in the same session failed ("기억안납니다"). Don't push it; make it the next session's tiny first action.
-- Watch for recurring Java slips: pass-by-value when moving state into helpers; backtracking choose→recurse→undo drifting apart; renaming params vs. actually swapping argument order.
+- Watch for recurring Java slips: pass-by-value when moving state into helpers; backtracking choose→recurse→undo drifting apart; renaming params vs. actually swapping argument order; using the loop index where the element's field is needed (`buckets.get(idx)` vs `buckets.get(program[idx][0]))`, 2026-11-29).
+- Boolean "all-X" flag loops (2026-11-29): the user inverted the flag (init `false`, set `true` on non-empty). On the fix they flipped the condition instead of the values, which gave "any empty" instead of "all empty". A per-iteration table plus one-line-per-line pseudocode fixed it. Before they write a flag loop, have them say "init = ?, flip when ?".
+- A "10-minute" warmup that covered two blocks (4-a + 4-b) took 44 minutes (2026-11-29). Keep a warmup to one block.
 
 ## Debugging technique
 - **Recursion**: log on entry/return, indent by depth, confirm base case fires.

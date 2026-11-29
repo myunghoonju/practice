@@ -41,21 +41,20 @@ public class Q121686_drill {
 
     int n = program.length;
     while (processed < n) {
-      //4.a
+      //4.a 호출시각 <= now 인 프로그램을 idx부터 꺼내 자기 우선순위 버킷에 넣는다.
       while (idx < n && program[idx][1] <= now) {
         buckets.get(program[idx][0]).add(program[idx]);
         idx++;
       }
-      //4.b
-      boolean allEmpty = true;
+
+      //4.b 모든 버킷(1~10)이 비었으면 → now를 다음 도착 프로그램의 호출시각으로 점프하고 a로 돌아간다.
+      boolean empty = true;
       for (int i = 1; i <= 10; i++) {
         if (!buckets.get(i).isEmpty()) {
-          allEmpty = false;
-          break;
-        }
-      }
+          empty = false;
+        }}
 
-      if (allEmpty) {
+      if (empty) {
         now = program[idx][1];
         continue;
       }
