@@ -2,6 +2,8 @@ package practice.algorithm.prog;
 
 import java.util.*;
 
+import static java.util.Arrays.asList;
+
 /**
  * [구현 전용 드릴] 단어 변환 (43163)
  * https://school.programmers.co.kr/learn/courses/30/lessons/43163
@@ -27,12 +29,32 @@ import java.util.*;
 public class Q43163_drill {
 
   public int solution(String begin, String target, String[] words) {
-    // 2~5단계는 다음 세션
+    if (!asList(words).contains(target)) {
+      return 0;
+    }
+
+    Queue<String> queue = new ArrayDeque<>();
+    Map<String, Integer> depth = new HashMap<>();
+    queue.add(begin);
+    depth.put(begin, 0);
+
+    while (!queue.isEmpty()) {
+      String current = queue.poll();
+      if (current.equals(target)) {
+        return depth.get(current);
+      }
+
+      for (String word : words) {
+        if (!depth.containsKey(word) && oneDiff(word, current)) {
+          depth.put(word, depth.get(current) + 1);
+          queue.add(word);
+        }
+      }
+    }
+
     return 0;
   }
 
-  // 1단계: 여기만 구현
-  // 예) oneDiff("hit", "hot") → true,  oneDiff("hit", "dog") → false
   private boolean oneDiff(String a, String b) {
     int diff = 0;
     for (int i = 0; i < a.length(); i++) {

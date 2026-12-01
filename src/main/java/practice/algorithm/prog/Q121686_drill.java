@@ -52,7 +52,9 @@ public class Q121686_drill {
       for (int i = 1; i <= 10; i++) {
         if (!buckets.get(i).isEmpty()) {
           empty = false;
-        }}
+          break;
+        }
+      }
 
       if (empty) {
         now = program[idx][1];
