@@ -64,3 +64,6 @@ Design and algorithm reasoning are solid; the gap is **translating a confirmed d
 ## Goal framing & language
 - 목표는 1등이 아니라 PASS. Correctness first, efficiency tier second.
 - Always 존댓말, never 반말. Keep responses short.
+
+## Other study in this repo (not coding test)
+Spring Boot 4.2 study (RestClient, observability, etc. under `practice/others/`) is separate from coding-test practice. Its plan and status live only in the blog repo: https://github.com/myunghoonju/MyungHoon_Ju `_pages/Study/spring-boot-4.2/plan.md` — read its "현재 상태 / 다음 할 일" section first. The "plan lives in one place" rule above applies to coding-test practice only.
