@@ -44,10 +44,13 @@ public class Q43163_drill {
         return depth.get(current);
       }
 
+      // 4-b 워밍업: 여기에 작성
       for (String word : words) {
-        if (!depth.containsKey(word) && oneDiff(word, current)) {
-          depth.put(word, depth.get(current) + 1);
-          queue.add(word);
+        if (!depth.containsKey(word)) {
+          if (oneDiff(word, current)) {
+            depth.put(word, depth.getOrDefault(current, 0) + 1);
+            queue.add(word);
+          }
         }
       }
     }
