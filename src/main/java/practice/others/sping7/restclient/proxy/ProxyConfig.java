@@ -13,10 +13,8 @@ import org.springframework.web.service.invoker.HttpServiceProxyFactory;
 class ProxyConfig {
 
     @Bean
-    RestClient postRestClient() {
-        return RestClient.builder()
-                .baseUrl("https://jsonplaceholder.typicode.com")
-                .build();
+    RestClient postRestClient(RestClient.Builder builder) {
+        return builder.baseUrl("https://jsonplaceholder.typicode.com").build();
     }
 
     @Bean

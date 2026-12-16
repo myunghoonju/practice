@@ -5,3 +5,11 @@ spring:
   threads:
     virtual:
       enabled: true
+  http:
+    clients:
+      connect-timeout: 2s
+      read-timeout: 2s
+
+logging:
+    level:
+      org.apache.hc.client5.http.headers: debug

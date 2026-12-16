@@ -19,8 +19,8 @@ class DirectPostService {
     private final RestClient restClient;
     private final RetryTemplate retryTemplate;
 
-    DirectPostService() {
-        this.restClient = RestClient.builder()
+    DirectPostService(RestClient.Builder builder) {
+        this.restClient = builder
                 .baseUrl("https://jsonplaceholder.typicode.com")
                 .build();
 
