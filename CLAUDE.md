@@ -37,6 +37,7 @@ Design and algorithm reasoning are solid; the gap is **translating a confirmed d
 - Workflow: (1) "approach + complexity, no code yet" → (2) "review [file].java" → numbered, line-specific feedback; user fixes all before next round → (3) complexity check, then **submit on the real platform** and confirm PASS.
 - Escalate help gradually: data-structure hint → approach → pseudocode → code. If stuck on pure implementation after ~2 rounds, show the code **with a concrete numeric trace matched to line numbers**, then have them close it and rewrite.
 - The user grasps rules through worked numbers/diagrams, not algebra alone.
+- **Independent re-solve (독립 재풀이) setup is Claude's job**: before the user starts, Claude deletes the parts to be rewritten (method bodies, helper methods, their comments) from the file. Keep the signature and problem link. Then show the user the blanked file and what to fill. Don't ask the user to delete it themselves (user's rule, 2026-12-21).
 - Drills: design-only `_drill.java` file, split into 3~4 tiny steps, one review per step. Keep each session's first action tiny.
 - **Coach self-check**: verify any design or example you propose against a real test case before presenting it (past errors: 121689, 121690 designs; 64064 example lengths).
 - Give one recommendation, never a menu of options.
@@ -55,6 +56,7 @@ Design and algorithm reasoning are solid; the gap is **translating a confirmed d
 - Returning the temp variable instead of the result recurs: `return next` (LC1137, 2026-12-14), `return mid` (LC875 design, 2026-12-18). Check the `return` line in every review. Pointing to the trace's last `mid` (22 ❌ vs answer 23) fixed it at once.
 - Binary search loops (2026-12-18): the user's first design was `for i = lo; i < hi` with `mid` computed once outside the loop, which is the memorized for-template again. Give the `while (lo < hi)` pseudocode one line per line, and the code was then correct on the first try.
 - Complexity with two sizes (2026-12-18, LC875: count 10^4 and value 10^9): the user answered O(log n), then O(N), and couldn't name binary search for "find the first ✅" ("모름"). Show the multiplication (10^9 × 10^4 = 10^13 ❌) and the ❌❌❌✅✅ table directly. Once the full numeric trace was on screen, follow-up questions came one term at a time ("lo?", "총 시간이란?", "다음 lo?"), and each was answered by pointing to one row. Give the full trace table plus the update-rule table together up front.
+- Don't log a re-solve as independent from the diff alone (2026-12-21). LC875 was rewritten before the session began and its diff looked clean. Claude logged it as "독립 재풀이, 0 fixes" and drew a false lesson from that, but the user had reviewed it with the existing code in view. Before writing the status, ask how the user wrote it (blank file or with reference). Blank the file yourself first (rule above), so this can't come up.
 ## Debugging technique
 - **Recursion**: log on entry/return, indent by depth, confirm base case fires.
 - **BFS/DFS**: print queue/stack, current node, visited — only what's relevant.
