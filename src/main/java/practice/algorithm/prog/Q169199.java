@@ -1,82 +1,83 @@
 package practice.algorithm.prog;
 
-import java.util.ArrayDeque;
 import java.util.Arrays;
+import java.util.LinkedList;
 import java.util.Queue;
 
 // https://school.programmers.co.kr/learn/courses/30/lessons/169199
 public class Q169199 {
 
-  private static final int[] dx = {1, 0, -1, 0};
-  private static final int[] dy = {0, -1, 0, 1};
+  private static final int[] dRow = {0, -1, 0, 1};
+  private static final int[] dCol = {1, 0, -1, 0};
 
-  //장애물을 만나거나 끝지점에 도달해야 도착
-  //도착한 경우의 수 중에서 가장 작은 값
-  //없으면 -1
   public int solution(String[] board) {
-    // 2단계: BFS
-    // int[] s = start(board)                          // {x, y}
-    // boolean[][] visited = new boolean[board.length][board[0].length()]   // visited[y][x] 순서
-    // ArrayDeque<int[]> queue = new ArrayDeque<>()
-    // queue.add(new int[]{s[0], s[1], 0})              // {x, y, 이동 횟수}
-    // visited[s[1]][s[0]] = true
-    // while (!queue.isEmpty())
-    //   int[] cur = queue.poll()
-    //   cur 칸이 'G'이면 return cur[2]
-    //   for (int d = 0; d < 4; d++)
-    //     int[] next = slide(board, cur[0], cur[1], d)
-    //     next가 이미 방문했으면 continue             // visited[next[1]][next[0]]
-    //     next 방문 표시
-    //     queue.add(new int[]{next[0], next[1], cur[2] + 1})
-    // return -1
+    int[] begin = start(board);
+    boolean[][] visited = new boolean[board.length][board[0].length()];
+    Queue<int[]> queue = new LinkedList<>();
+    queue.add(new int[] {begin[0], begin[1], 0}); // {행, 열, 이동 횟수}
+    visited[begin[0]][begin[1]] = true;
+    while (!queue.isEmpty()) {
+      int[] current = queue.poll();
+      int row = current[0];
+      int col = current[1];
+      if (board[row].charAt(col) == 'G') {
+        return current[2];
+      }
+
+      for (int dir = 0; dir < 4; dir++) {
+        int[] at = slide(board, row, col, dir);
+        if (visited[at[0]][at[1]]) {
+          continue;
+        }
+
+        visited[at[0]][at[1]] = true;
+        queue.add(new int[] {at[0], at[1], current[2] + 1});
+      }
+    }
 
     return -1;
   }
 
+  // R의 위치 {행, 열}을 반환
   private int[] start(String[] board) {
-    int y = 0;
-    int[] start = new int[2];
-    for (int i = 0; i < board.length; i++) {
-      String row = board[i];
-      int x = 0;
-      for (String el : row.split("")) {
-        if ("R".equals(el)) {
-          start = new int[] {x, y};
+    for (int row = 0; row < board.length; row++) {
+      for (int col = 0; col < board[0].length(); col++) {
+        if (board[row].charAt(col) == 'R') {
+          return new int[] {row, col};
         }
-        x++;
       }
-      y++;
     }
 
-    return start;
+    return new int[2];
   }
 
-  // 1단계: (x, y)에서 d 방향으로 미끄러져 멈춘 위치 {x, y}를 반환
-  private int[] slide(String[] board, int x, int y, int d) {
+  // (row, col)에서 d 방향으로 미끄러져 멈춘 위치 {행, 열}을 반환
+  private int[] slide(String[] board, int row, int col, int d) {
     while (true) {
-      int nx = x + dx[d];
-      int ny = y + dy[d];
-      if (nx < 0 || nx >= board[0].length() ||
-          ny < 0 || ny >= board.length) {
+      int nextRow = row + dRow[d];
+      int nextCol = col + dCol[d];
+      if (nextRow < 0 || nextRow >= board.length ||
+          nextCol < 0 || nextCol >= board[0].length()) {
         break;
       }
 
-      if (board[ny].charAt(nx) == 'D') {
+      String value = board[nextRow].split("")[nextCol];
+      if (value.equals("D")) {
         break;
       }
 
-      x = nx;
-      y = ny;
+      row = nextRow;
+      col = nextCol;
     }
 
-    return new int[] {x, y};
+    return new int[] {row, col};
   }
 
   public static void main(String[] args) {
     Q169199 q = new Q169199();
     // 1단계 확인용
-    System.out.println(Arrays.toString(q.slide(new String[]{"...D..R", ".D.G...", "....D.D", "D....D.", "..D...."}, 6, 1, 2))); // [2, 1]
-    System.out.println(Arrays.toString(q.slide(new String[]{"...D..R", ".D.G...", "....D.D", "D....D.", "..D...."}, 6, 0, 0))); // [6, 0]
+    System.out.println(Arrays.toString(q.slide(new String[]{"...D..R", ".D.G...", "....D.D", "D....D.", "..D...."}, 1, 6, 2))); // [1, 2]
+    System.out.println(Arrays.toString(q.slide(new String[]{"...D..R", ".D.G...", "....D.D", "D....D.", "..D...."}, 0, 6, 0))); // [0, 6]
     System.out.println(q.solution(new String[]{"...D..R", ".D.G...", "....D.D", "D....D.", "..D...."})); // 7
     System.out.println(q.solution(new String[]{".D.R", "....", ".G..", "...D"})); // -1
   }
